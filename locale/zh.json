@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Git 推送进度",
+    "description": "以磨砂玻璃面板实时显示 agent 发起的 git push 进度，可取消与重试。"
+  }
+}

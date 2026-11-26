@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Git push progress",
+    "description": "Shows live progress for agent-initiated git pushes in a frosted-glass panel, with cancel and retry."
+  }
+}

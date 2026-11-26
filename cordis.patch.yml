@@ -1,0 +1,3 @@
+- insert:
+    - id: git-push-visualizer
+      name: dsh-plugin-git-push-visualizer
