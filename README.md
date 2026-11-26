@@ -55,6 +55,15 @@ profile 的 `cordis.patch.yml` 中该行的 `config`（全部可选）：
 - 推送历史不落盘；刷新页面后只能看到当前/最近一次运行状态。
 - 极小推送可能只有 `done` 行，面板会从 running 很快跳到成功。
 
+## 远端兼容性（Gitee / GitLab / GitHub）
+
+`git_push` 只做一件事：在本机运行 `git push --progress`，因此不与任何托管平台绑定：
+
+- Gitee、GitLab、GitHub、自建 Gitea 等任何 Git 远端都能用；计数、压缩、传输阶段、字节和速度直接来自本机 git 的 stderr。
+- 远端处理阶段（`remote:` 行）取决于服务端；Gitee 可能只返回简短横幅或拒绝原因，面板会自动进入完成/失败状态，不影响使用。
+- HTTPS 远端需要事先在系统 Git 里配置凭据（凭据管理器、凭据文件或 SSH key）。插件设置 `GIT_TERMINAL_PROMPT=0`，不会在终端里等待密码；认证失败会作为错误显示在面板中。
+- 默认分支叫 `master` 还是 `main`、`origin` 指向哪里，都由仓库自身决定，插件不写死。
+
 ## 路由与安全
 
 均为本机同源，要求请求头 `x-dsh-git-push: 1`：
@@ -75,4 +84,4 @@ node --check client.js
 node --test
 ```
 
-测试使用临时本地 bare 仓库，不会访问 GitHub。
+测试使用临时本地 bare 仓库，不会访问任何远端。
